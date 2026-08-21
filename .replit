@@ -1,0 +1,4 @@
+run = "bash run.sh"
+
+# Use default language Python
+language = "python"
