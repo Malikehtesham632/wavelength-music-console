@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>the sound of it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="glow-field" id="glowField">
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="blob blob-c"></div>
+</div>
+<div class="noise"></div>
+
+<header class="topbar">
+  <div class="wordmark">
+    <span class="wordmark-dot"></span>the sound of it
+    <span class="eq-bars" id="eqBars"><span></span><span></span><span></span><span></span></span>
+  </div>
+  <div class="topbar-right">
+    <span id="userTag" class="user-tag hidden"></span>
+    <button id="adminDashToggle" class="admin-toggle hidden" title="admin dashboard">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+        <rect x="14" y="3" width="7" height="5" rx="1.5"/>
+        <rect x="14" y="12" width="7" height="9" rx="1.5"/>
+        <rect x="3" y="16" width="7" height="5" rx="1.5"/>
+      </svg>
+    </button>
+    <button id="adminToggle" class="admin-toggle" title="account">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/>
+        <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="hero-eyebrow" id="heroEyebrow">currently in</p>
+  <h1 class="hero-title" id="heroTitle">the mix</h1>
+  <p class="hero-sub" id="heroSub">pick a mood, the team's picks live here</p>
+
+  <div class="mood-switch" id="moodSwitch" role="tablist">
+    <span class="mood-indicator" id="moodIndicator"></span>
+  </div>
+</section>
+
+<main class="track-grid" id="trackGrid"></main>
+
+<div class="empty-state hidden" id="emptyState">
+  <span class="empty-mark">♪</span>
+  <p id="emptyMsg">no categories yet. log in and add the first track to start one.</p>
+</div>
+
+<div class="admin-panel hidden" id="adminPanel">
+  <div class="admin-card">
+    <div class="admin-header">
+      <span id="adminHeaderTitle">log in</span>
+      <button id="adminClose" class="admin-close">&times;</button>
+    </div>
+
+    <div id="authSection">
+      <div class="auth-tabs">
+        <button class="tab-btn active" data-tab="login" type="button">log in</button>
+        <button class="tab-btn" data-tab="signup" type="button">sign up</button>
+      </div>
+
+      <form id="loginForm" class="admin-form">
+        <label>username</label>
+        <input type="text" id="loginUsername" required autocomplete="username">
+        <label>password</label>
+        <input type="password" id="loginPassword" required autocomplete="current-password">
+        <button type="submit" class="btn-add">log in</button>
+        <p class="admin-msg" id="loginMsg"></p>
+      </form>
+
+      <form id="signupForm" class="admin-form hidden">
+        <label>username</label>
+        <input type="text" id="signupUsername" required autocomplete="username">
+        <label>password</label>
+        <input type="password" id="signupPassword" required autocomplete="new-password">
+        <button type="submit" class="btn-add">create account</button>
+        <p class="admin-msg" id="signupMsg"></p>
+      </form>
+    </div>
+
+    <form id="addForm" class="admin-form hidden">
+      <label>spotify link</label>
+      <input type="text" id="spotifyUrl" placeholder="https://open.spotify.com/track/..." required>
+      <label>category</label>
+      <input type="text" id="categoryInput" list="categoryOptions" placeholder="type existing or a new one" required>
+      <datalist id="categoryOptions"></datalist>
+      <label>note (optional)</label>
+      <input type="text" id="noteInput" placeholder="why this one hits">
+      <button type="submit" class="btn-add">add to the list</button>
+      <p class="admin-msg" id="adminMsg"></p>
+      <button type="button" id="logoutBtn" class="btn-logout">log out</button>
+    </form>
+  </div>
+</div>
+
+<div class="admin-panel hidden" id="adminDashPanel">
+  <div class="admin-card dash-card">
+    <div class="admin-header">
+      <span>admin dashboard</span>
+      <button id="adminDashClose" class="admin-close">&times;</button>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="tab-btn active" data-dashtab="users" type="button">team</button>
+      <button class="tab-btn" data-dashtab="logins" type="button">login activity</button>
+    </div>
+
+    <div id="usersTab" class="dash-tab">
+      <div id="usersList" class="dash-list"></div>
+    </div>
+
+    <div id="loginsTab" class="dash-tab hidden">
+      <div id="loginsList" class="dash-list"></div>
+    </div>
+  </div>
+</div>
+
+<div class="admin-panel hidden" id="resetPanel">
+  <div class="admin-card">
+    <div class="admin-header">
+      <span id="resetHeaderTitle">reset password</span>
+      <button id="resetClose" class="admin-close">&times;</button>
+    </div>
+    <form id="resetForm" class="admin-form">
+      <label>new password</label>
+      <input type="password" id="resetPasswordInput" required minlength="6" autocomplete="new-password">
+      <button type="submit" class="btn-add">set new password</button>
+      <p class="admin-msg" id="resetMsg"></p>
+    </form>
+  </div>
+</div>
+
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
